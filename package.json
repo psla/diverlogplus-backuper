@@ -1,0 +1,43 @@
+{
+  "name": "diverlogplus-backuper",
+  "version": "0.1.0",
+  "description": "Modular DiverLog+ Wi-Fi Sync client and server for backing up and restoring scuba dive logs over LAN",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/tests",
+    "docs/PROTOCOL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "diverlog-sync": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage dist/tests/*.test.js",
+    "start": "node dist/cli/index.js"
+  },
+  "dependencies": {
+    "bonjour-service": "^1.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.0.2"
+  }
+}
