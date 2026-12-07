@@ -37,7 +37,7 @@
     "bonjour-service": "^1.4.4"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }
 }
